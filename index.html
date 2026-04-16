@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEFC Expense & Budget Visualizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-900 text-white min-h-screen font-sans">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="mb-10 flex justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">SEFC Visualizer</h1>
+                <p class="text-slate-400 text-sm">Manage your expenses with clarity</p>
+            </div>
+            <div id="date-now" class="text-slate-400 font-medium"></div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="glass-card p-6 rounded-2xl border border-slate-700 bg-slate-800/50">
+                <p class="text-slate-400 text-sm mb-1">Total Pemasukan</p>
+                <h2 id="total-income" class="text-2xl font-bold text-emerald-400">Rp 0</h2>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border border-slate-700 bg-slate-800/50">
+                <p class="text-slate-400 text-sm mb-1">Total Pengeluaran</p>
+                <h2 id="total-expense" class="text-2xl font-bold text-rose-400">Rp 0</h2>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border border-slate-700 bg-slate-800/50">
+                <p class="text-slate-400 text-sm mb-1">Sisa Saldo</p>
+                <h2 id="balance" class="text-2xl font-bold text-blue-400">Rp 0</h2>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-1 space-y-6">
+                <div class="p-6 rounded-2xl bg-slate-800 border border-slate-700">
+                    <h3 class="text-lg font-semibold mb-4">Tambah Transaksi</h3>
+                    <form id="transaction-form" class="space-y-4">
+                        <div>
+                            <label class="block text-sm text-slate-400 mb-1">Nama Transaksi</label>
+                            <input type="text" id="title" required class="w-full bg-slate-700 border border-slate-600 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-slate-400 mb-1">Nominal (Rp)</label>
+                            <input type="number" id="amount" required class="w-full bg-slate-700 border border-slate-600 rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-slate-400 mb-1">Kategori</label>
+                            <select id="category" class="w-full bg-slate-700 border border-slate-600 rounded-lg p-2 outline-none">
+                                <option value="Food">Makanan</option>
+                                <option value="Transport">Transportasi</option>
+                                <option value="Bills">Tagihan</option>
+                                <option value="Entertainment">Hiburan</option>
+                                <option value="Income">Pemasukan</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 rounded-lg transition-all">Simpan</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 space-y-6">
+                <div class="p-6 rounded-2xl bg-slate-800 border border-slate-700 h-80 flex flex-col items-center">
+                    <h3 class="text-lg font-semibold mb-2 self-start">Visualisasi Pengeluaran</h3>
+                    <canvas id="expenseChart"></canvas>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-800 border border-slate-700">
+                    <h3 class="text-lg font-semibold mb-4">Riwayat Transaksi</h3>
+                    <div class="overflow-y-auto max-h-60 space-y-3" id="transaction-list">
+                        <p class="text-slate-500 text-center italic">Belum ada transaksi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
